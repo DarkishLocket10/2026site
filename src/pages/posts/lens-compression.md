@@ -20,7 +20,7 @@ Have you ever wondered why taking a close up "<u><a href="https://petapixel.com/
 I have a problem with that name; *it’s wildly misleading.*
 
 <figure>
-  <a href="https://piwigo.darkishlocket10.me/index.php?/category/16" target="_blank">
+  <a href="https://yhotos.yashnilay.ca/" target="_blank">
     <img src="https://piwigo.darkishlocket10.me/_data/i/upload/2025/06/27/20250627033838-685a6eb8-xl.jpg" alt="Shinsaibashi-Suji Shopping Street in Osaka, Japan." />
   </a>
   <figcaption>Shinsaibashi-Suji Shopping Street in Osaka, Japan. • ƒ/2.5 • 74mm</figcaption>
@@ -47,7 +47,7 @@ I can understand why people call it "lens compression." It's easy to assume the 
 Also, who's gonna call it "perspective flattening due to changing camera-to-subject distance, and its effect on relative object sizes within the frame"? I sure as hell won't.
 
 #### Try it yourself
-It wasn't until several years into being a photographer where I stopped to ask myself: "why is it even called lens compression?" I only really got curious when I was trying to perform camera tricks on my <u><a href="https://piwigo.darkishlocket10.me/picture.php?/514/category/6" target="_blank">cat</a></u> as she slept.
+It wasn't until several years into being a photographer where I stopped to ask myself: "why is it even called lens compression?" I only really got curious when I was trying to perform camera tricks on my <u><a href="https://yhotos.yashnilay.ca/p/d3vnzr35efdn" target="_blank">cat</a></u> as she slept.
 
 I attempted a dolly zoom with my phone camera. I switched to the 0.5x camera (13mm full‑frame equiv.), placed her head in the middle of the frame, and began moving the camera away while simultaneously zooming in. I matched the speed of both movements to the best of my ability, which was pretty challenging to do with a phone camera, but the effect was clear enough for me.
 
