@@ -1,30 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" fill="#0b1214">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#0b1214" fill-rule="evenodd">
   <style>
     @media (max-width: 32px) {
-      .regular { display: none }
-      .compact { display: inline }
+      #regular { display: none }
+      #small { display: inline }
+    }
+    @media (max-width: 16px) {
+      #small { display: none }
+      #tiny { display: inline }
     }
   </style>
-  <circle cx="128" cy="128" r="128"/>
-  <g fill="#3fcfbd">
-    <circle class="regular" cx="128" cy="128" r="108.544"/>
-    <circle class="compact" display="none" cx="128" cy="128" r="106.752"/>
+  <circle cx="32" cy="32" r="32"/>
+  <g id="regular">
+    <circle cx="32" cy="32" r="27" fill="#3fcfbd"/>
+    <circle cx="32" cy="32" r="25.25" fill="none" stroke="#0b1214" stroke-width="1.25"/>
+    <path d="M12.2 21H16.7L22.5 32 28.3 21H32.8L24.5 36V47H20.5V36Z"/>
+    <path d="M35 21H43.6C48.4 21 52 24.6 52 29.3S48.4 37.6 43.6 37.6H39V47H35Z
+             M39 24.65H43.6C46.1 24.65 48 26.65 48 29.3S46.1 33.95 43.6 33.95H39Z"/>
   </g>
-  <g id="blade">
-    <path class="regular" d="M97.848 63.488 119.52 25.952A102.4 102.4 0 0 1 207.523 63.488Z"/>
-    <path class="compact" display="none" d="M97.109 57.088 112.019 31.263A98.048 98.048 0 0 1 195.712 57.088Z"/>
+  <g id="small" display="none" transform="scale(2)">
+    <circle cx="16" cy="16" r="14.25" fill="#3fcfbd"/>
+    <circle cx="16" cy="16" r="13" fill="none" stroke="#0b1214" stroke-width=".8"/>
+    <path d="M6 10H8.75L11.25 15.45 13.75 10H16.5L12.5 18V24H10V18Z"/>
+    <path d="M17.7 10H22.3C25 10 27 12 27 14.625S25 19.25 22.3 19.25H20.1V24H17.7Z
+             M20.1 12.25H22.3C23.6 12.25 24.6 13.25 24.6 14.625S23.6 17 22.3 17H20.1Z"/>
   </g>
-  <use xlink:href="#blade" transform="rotate(60 128 128)"/>
-  <use xlink:href="#blade" transform="rotate(120 128 128)"/>
-  <use xlink:href="#blade" transform="rotate(180 128 128)"/>
-  <use xlink:href="#blade" transform="rotate(240 128 128)"/>
-  <use xlink:href="#blade" transform="rotate(300 128 128)"/>
-  <path class="regular" fill-rule="evenodd" d="
-    M83.55 102.14H95.72L106.83 126.31 118.01 102.14H130.13L112.49 136.4V155.91H101.22V136.4Z
-    M131.25 102.14H152.41C164.06 102.14 172.43 109.04 172.43 119.9C172.43 130.42 164.82 136.96 152.07 136.96H142.33V155.91H131.25Z
-    M142.33 111.13H152.19C157.67 111.13 161.19 114.52 161.19 119.9C161.19 124.94 158.44 128 151.83 128H142.33Z"/>
-  <path class="compact" display="none" fill-rule="evenodd" transform="scale(16)" d="
-    M4.63 6H5.76L6.39 7.6 7.04 6H7.98L6.92 8.5V10H5.96V8.5Z
-    M8.29 6H9.88C10.81 6 11.29 6.5 11.29 7.4S10.72 8.77 9.86 8.77H9.18V10H8.29Z
-    M9.18 6.84V8H9.8C10.65 8 10.65 6.84 9.8 6.84Z"/>
+  <g id="tiny" display="none" transform="scale(4)">
+    <circle cx="8" cy="8" r="7" fill="#3fcfbd"/>
+    <path d="M2.8 5H4.35L5.4 7.6 6.45 5H8L6.1 9.1V12H4.7V9.1Z"/>
+    <path d="M8.65 5H11.05C12.45 5 13.5 6.1 13.5 7.5S12.45 10 11.05 10H10V12H8.65Z
+             M10 6.25H11.05C11.7 6.25 12.15 6.8 12.15 7.5S11.7 8.75 11.05 8.75H10Z"/>
+  </g>
 </svg>
