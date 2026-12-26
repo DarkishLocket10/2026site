@@ -5,7 +5,7 @@ pubDate: 2025-12-27
 description: 'haha yeah'
 author: 'Yash Patel'
 image:
-    url: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/02/18/20250218213837-c798ba57-xx.jpg'
+    url: 'https://yhotos.yashnilay.ca/i/722574ab0e4bbd745a0032d188274bc26aee04d3b4139d963eb62be370f52318/medium.jpeg'
     alt: ''
 tags: []
 showHero: true

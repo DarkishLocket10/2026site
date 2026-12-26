@@ -5,7 +5,7 @@ pubDate: 2025-07-27
 description: 'Camera termonology is silly'
 author: 'Yash Patel'
 image:
-    url: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/06/27/20250627033838-685a6eb8-xl.jpg'
+    url: '/postphotos/post 1 - lens compression/shinsaibashi.jpg'
     alt: 'A bustling shopping centre in Osaka, Japan.'
 tags: ["Blog", "Photography"]
 showHero: false
@@ -21,7 +21,7 @@ I have a problem with that name; *it’s wildly misleading.*
 
 <figure>
   <a href="https://yhotos.yashnilay.ca/" target="_blank">
-    <img src="https://piwigo.darkishlocket10.me/_data/i/upload/2025/06/27/20250627033838-685a6eb8-xl.jpg" alt="Shinsaibashi-Suji Shopping Street in Osaka, Japan." />
+    <img src="/postphotos/post 1 - lens compression/shinsaibashi.jpg" alt="Shinsaibashi-Suji Shopping Street in Osaka, Japan." />
   </a>
   <figcaption>Shinsaibashi-Suji Shopping Street in Osaka, Japan. • ƒ/2.5 • 74mm</figcaption>
 </figure>
@@ -36,7 +36,7 @@ I can't expect the masses to completely change what they call it, and I don't. I
 
 
 <figure>
-  <img src="https://piwigo.darkishlocket10.me/_data/i/upload/2025/06/27/20250627035358-4d8c66cc-xl.jpg" alt="A motorcycle in Downtown Osaka, Japan" />
+  <img src="/postphotos/post 1 - lens compression/osaka-motorcycle.jpg" alt="A motorcycle in Downtown Osaka, Japan" />
   <figcaption>A motorcycle in Downtown Osaka, Japan. • ƒ/1.4 • 35mm </figcaption>
 </figure>
 
