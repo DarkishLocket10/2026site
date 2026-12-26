@@ -1,99 +1,51 @@
 ---
-// Hand-picked fallback set — kept in the codebase as a safety net for code
-// archaeology / quick toggle, but NOT currently rendered. The carousel now
-// pulls everything live from Piwigo (build-time random batch + runtime
-// random batch), so visitors see a fresh selection each visit instead of
-// the same eight hand-picks. To restore them, append `...hardcodedPhotos`
-// back into the `photos` array below — the URL shapes are still valid.
-const hardcodedPhotos = [
-  { src: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/03/01/20250301202330-2d6bec2d-la.jpg', alt: 'Photograph 1' },
-  { src: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/03/29/20250329031845-add54cca-la.jpg', alt: 'Photograph 2' },
-  { src: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/02/19/20250219181031-65d3f3e1-la.jpg', alt: 'Photograph 3' },
-  { src: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/02/18/20250218213833-079c74d3-la.jpg', alt: 'Photograph 4' },
-  { src: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/06/11/20250611191605-5bc508af-xl.jpg', alt: 'Photograph 5' },
-  { src: 'https://piwigo.darkishlocket10.me/i.php?/upload/2025/06/27/20250627033333-24c50efd-xl.jpg', alt: 'Photograph 6' },
-  { src: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/06/27/20250627034917-c78eec00-xl.jpg', alt: 'Photograph 7' },
-  { src: 'https://piwigo.darkishlocket10.me/i.php?/upload/2025/06/27/20250627035358-4d8c66cc-xl.jpg', alt: 'Photograph 8' },
+import { samplePool, toPhoto, type GalleryRow } from '../lib/gallery-pool';
+
+// Hand-picked set — kept in the codebase as a safety net for code
+// archaeology / quick toggle, but NOT currently rendered. The carousel draws
+// from the Yhotos pool instead (a random batch baked in at build time + a
+// different random batch added in the browser), so visitors see a fresh
+// selection each visit instead of the same hand-picks. To restore them,
+// prepend `...handPicked` to the `photos` array below.
+// Each row: Yhotos photo id, title, original width and height, then the
+// hashes of its small.avif, small.jpeg, medium.avif and medium.jpeg.
+const handPickedRows: GalleryRow[] = [
+  ['rnb2mwkvfilw', 'Photograph 1', 5184, 3456, '5b572788634cf7b83ccb7e2759f1b89df07f23d09fdf785a4d24dcf7c81da40e', '25259ace22de1bc109f6c00557ab46405f1ed0a018f6ecd9a1c2752bf3bec177', '822ac4f74bca3e3401b251a69d6ce3485fefb995c210e4ae986b93d89403b688', 'c2905aa4530c60c152c732a38b5d339493c9bdc352b9a1cf1804919cf8c7ab8e'],
+  ['fqh4chyn4fbw', 'Photograph 2', 5184, 3456, '80f000c579e0d32f84bb2dc9bb9b2fd4acdc9476c0d0cc9b34948a932b22552d', '4171364b1ea483bdb971f08bf459b183e44fd81f71aae030074a42932b5e6509', 'bbe6dc0df0e30abb859be1dce4222a4163bbad2b631fc8946e217f54bfb0f77b', 'a3572cd258e96a43726e1d29049eaf979b4f56c12ec71e18a0fdc0edc18aac9a'],
+  ['jvzm7zk7epoe', 'Photograph 3', 5184, 3456, '60aae0e22f506f48ff99ba57c2692242b0f298577135404cd52de64368483842', '3ad87fe4ba3845e482e63a40183cbf7f2fff133b05cdc702cabddc66ede2a21e', '1f70a810f1333842d3fc19f5807ceed6b97f04384491ffc4ee6bee7ccf56db00', '9f8acfd844920fbabb051afc47633383e1607e6cb3039f6771c79de29a070c97'],
+  ['3g2xcrllkbzz', 'Photograph 4', 4898, 3265, '522819f8a4bdbf0c52f429c0cad80348c2ff4b0ccf2a134495a0cae3132ad0a6', 'df4f8e15536e7f77a913bfa88f3cbce22f11bdfb2e04746bfaf7d5150c37ca77', 'de13bfb8ade95abd870a32c663bef250fac375f1b049794ee554e946e148734a', '144417b4e08501215afbf6a3c51e814adc079defe0dfaa1d9127793a4bceed47'],
+  ['rvw4rzbdqznv', 'Photograph 5', 1568, 1565, 'b52d02d3c1b2c39646ecc28d029a3ae5b88365797a3978b2750bd9f5bfb84e5f', '66bd9ccf1ba056906a9395cb4816485d31bfe200b6512734e052eb8d9560334d', '9653dd00ef90cda58049b898cd479d327dcc02cde4fed8b3c2261a5e5f3231a8', 'c5250fb4c0cf26fae27f74d39588d0e03bc2d1405a79e3c5eb1662f12b436004'],
 ];
+// Photographs 6, 7 and 8 of the original eight (Yhotos ids b73zdnszd4r4,
+// 2qvxlgd5vbr2 and dg4qysplxurr) are in the Japan album, which is not public
+// in Yhotos, so they cannot be linked from here until that album opens up.
+const handPicked = handPickedRows.map(toPhoto);
 
-// Build-time fetch: runs once per `astro build` on the build server (no CORS
-// there since it's server-side), gets a random batch, and bakes the URLs
-// straight into the HTML. This is the guaranteed-to-work path.
-// 200 build-time photos. The carousel can absorb the larger DOM weight
-// because (a) tiles are now `xsmall` derivatives (~40 KB each), (b) effects
-// can be toggled off on weak devices, and (c) Save-Data / 2g visitors skip
-// the runtime extras entirely so they cap at exactly this number.
-const PIWIGO_BUILD_API =
-  'https://piwigo.darkishlocket10.me/ws.php'
-  + '?format=json&method=pwg.categories.getImages'
-  + '&recursive=true&per_page=200&order=random';
-
-// Two-tier derivative selection — biased aggressively small for low-end
-// device + low-bandwidth visitors.
+// 200 photos are baked straight into the HTML. They come from the committed
+// pool (src/data/gallery-pool.json, rebuilt with `npm run gallery:refresh`),
+// so the build fetches nothing and cannot come out empty because the gallery
+// was unreachable. Each build picks a different 200 of the pool. The carousel
+// can absorb the DOM weight because (a) tiles are `small` AVIFs (~20 KB
+// each), (b) effects can be toggled off on weak devices, and (c) Save-Data /
+// 2g visitors skip the runtime extras entirely so they cap at exactly this
+// number.
 //
-//   tileSrc — what the collage tile loads. Tile renders at 130–235 CSS px
-//             tall (× ratio for width), so 130–700 CSS px wide. `xsmall`
-//             (~432 px) covers every mobile size at retina DPR and is
-//             only mildly soft on a wide-landscape desktop tile — at the
-//             scrapbook density of the carousel that softness reads as
-//             "old print" rather than "low quality." Falls back to other
-//             sub-medium tiers if `xsmall` isn't present on a given image
-//             (key naming varies between Piwigo versions: `xsmall`, `xs`,
-//             `2small`, `xxs`).
-//             Each xsmall image is ~40 KB vs ~70 KB for small — across 80
-//             tiles per visit that's ~2.4 MB saved for the same visual
-//             density.
+// Two renditions per photo, biased small for low-end devices and slow
+// connections (see src/lib/gallery-pool.ts for the URLs):
 //
-//   fullSrc — what the lightbox swaps to when a tile is clicked. Stays
-//             at `medium` (~792 px) so the click reveals a clear quality
-//             jump. Falls back upward through the size ladder if `medium`
-//             isn't present.
-type PiwigoDerivative = { url?: string; width?: number; height?: number };
-type PiwigoImage = {
-  derivatives?: Record<string, PiwigoDerivative>;
-  element_url?: string; width?: number; height?: number; name?: string; file?: string;
-};
-function pickPiwigoSources(raw: PiwigoImage) {
-  const d = raw.derivatives || {};
-  const tilePick = d.xsmall || d.xs || d['2small'] || d.xxs
-                 || d.small  || d.medium || d.large || d.xlarge || d.xxlarge;
-  const fullPick = d.medium || d.large  || d.xlarge || d.xxlarge;
-  const tileSrc  = (tilePick && tilePick.url) || raw.element_url;
-  const fullSrc  = (fullPick && fullPick.url) || raw.element_url || tileSrc;
-  if (!tileSrc) return null;
-  // Dimensions come from the tile derivative — that's what reserves the
-  // layout and seeds the row-packing DP. The full derivative shares the
-  // aspect ratio (Piwigo derivatives are uniform crops), so the lightbox
-  // doesn't need its own width/height.
-  const w = (tilePick && tilePick.width)  || raw.width;
-  const h = (tilePick && tilePick.height) || raw.height;
-  return {
-    src: tileSrc,
-    fullSrc,
-    alt: raw.name || raw.file || 'Photograph',
-    width:  w || null,
-    height: h || null,
-  };
-}
-
-async function fetchPiwigoAtBuild() {
-  try {
-    const res = await fetch(PIWIGO_BUILD_API, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return [];
-    const data = await res.json();
-    if (!data || data.stat !== 'ok') return [];
-    const apiImages: PiwigoImage[] = (data.result && data.result.images) || [];
-    return apiImages.map(pickPiwigoSources).filter((photo): photo is NonNullable<typeof photo> => photo !== null);
-  } catch (err) {
-    console.warn('[gallery] Piwigo build-time fetch failed:', err instanceof Error ? err.message : err);
-    return [];
-  }
-}
-
-const piwigoPhotos = await fetchPiwigoAtBuild();
-// Carousel content is now 100 % live-from-Piwigo. The hardcoded fallback
-// stays defined above for emergency restoration but doesn't render here.
-const photos = piwigoPhotos;
+//   src     — what the collage tile loads: Yhotos `small`, 640 px on the
+//             long edge. A tile renders at 130–235 CSS px tall, so this
+//             covers every mobile size at retina DPR. As AVIF it is about
+//             half the bytes of the ~432 px JPEG tiles used before.
+//
+//   fullSrc — what the lightbox swaps to when a tile is clicked: Yhotos
+//             `medium`, 1280 px on the long edge, so the click reveals a
+//             clear quality jump.
+//
+// Each has a JPEG twin (`fallback`, `fullFallback`) that the script swaps in
+// when the browser cannot decode AVIF.
+const BAKED = 200;
+const photos = samplePool(BAKED);
 ---
 
 <section class="gallery-wrap w-full pt-6 pb-0 overflow-x-clip">
@@ -205,13 +157,16 @@ const photos = piwigoPhotos;
             data-tile
             data-index={i}
             data-ratio={ratio}
+            data-id={p.id}
             data-full={p.fullSrc || p.src}
+            data-full-fallback={p.fullFallback}
             role="listitem"
             aria-label={`Open ${p.alt}`}
           >
             <img
               src={eager ? p.src : "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%201%201'%2F%3E"}
               data-src={eager ? undefined : p.src}
+              data-fallback={p.fallback}
               alt={p.alt}
               loading="lazy"
               decoding="async"
@@ -1096,7 +1051,7 @@ const photos = piwigoPhotos;
   .gallery-fx-settings[aria-expanded="true"] {
     /* Same accent-tint hover the page's other border-buttons use:
        color-mix lands on Tailwind's `bg-accent/10` equivalent, which is
-       what the Piwigo-link CTA above the carousel uses on hover. */
+       what the gallery-link CTA above the carousel uses on hover. */
     color: var(--color-accent);
     border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
     background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
@@ -1403,6 +1358,30 @@ const photos = piwigoPhotos;
     const tiles = Array.from(track.querySelectorAll('[data-tile]'));
     if (!tiles.length) return;
     const imgs = tiles.map((t) => t.querySelector('img'));
+
+    // ── AVIF with a JPEG safety net ────────────────────────────────────
+    // Tiles load AVIF. An <img> that fails (a browser without AVIF) swaps
+    // once to the JPEG named in data-fallback and is marked data-fell-back,
+    // which the lightbox reads to pick its own format. `error` does not
+    // bubble, hence the capture listener on the viewport: it covers baked
+    // tiles, their clones and tiles added later, with no per-image wiring.
+    function useFallback(img) {
+      const fallback = img.getAttribute('data-fallback');
+      if (!fallback) return;
+      img.removeAttribute('data-fallback');
+      img.setAttribute('data-fell-back', '');
+      img.src = fallback;
+    }
+    viewport.addEventListener('error', (e) => {
+      const el = e.target;
+      if (el && el.tagName === 'IMG') useFallback(el);
+    }, true);
+    // An eager tile can fail before this script runs; catch those too.
+    imgs.forEach((img) => {
+      if (!img || !img.complete || img.naturalWidth > 0) return;
+      const src = img.getAttribute('src') || '';
+      if (src && src.indexOf('data:') !== 0) useFallback(img);
+    });
 
     const NUM_ROWS = 3;
 
@@ -2067,7 +2046,7 @@ const photos = piwigoPhotos;
     }
 
     // Re-entrancy guard. layout() is sync, but it is reachable from many
-    // call sites (initial kick, image-load Promise.all, Piwigo first/second
+    // call sites (initial kick, image-load Promise.all, runtime extras first/second
     // pass, ResizeObserver, window resize) and a slow ResizeObserver tick
     // can fire mid-flight if a synchronous DOM write inside layout itself
     // changes the viewport's box (the cleanup pass that removes clones
@@ -2145,7 +2124,7 @@ const photos = piwigoPhotos;
       recomputeShineCache();
 
       // Observe any new data-src imgs (clones pick up data-src via
-      // cloneNode(true); new Piwigo tiles added at runtime arrive here too).
+      // cloneNode(true); new tiles added at runtime arrive here too).
       // Idempotent: IO silently no-ops on re-observed elements.
       setupLazyLoader();
       setupVisibilityObserver();
@@ -2281,11 +2260,11 @@ const photos = piwigoPhotos;
     //
     // The earlier concern about wide margins was concurrent-fetch pressure
     // on weak connections. That's now addressed two ways: tiles fetch the
-    // `xsmall` Piwigo derivative (~40 KB each, ~½ the bytes of the prior
-    // `small` pick) AND Save-Data / 2g visitors skip the runtime extras
-    // entirely via shouldSkipExtras() — so the worst case is 50 baked
-    // tiles × 40 KB = 2 MB of headroom load, which any non-2g connection
-    // handles in single-digit seconds.
+    // `small` AVIF rendition (~20 KB each, about half the bytes of the
+    // JPEG tiles used before) AND Save-Data / 2g visitors skip the runtime
+    // extras entirely via shouldSkipExtras() — so the worst case is 50 baked
+    // tiles × 20 KB = 1 MB of headroom load, which any non-2g connection
+    // handles in a few seconds.
     //
     // Why not rely on native loading="lazy"? The threshold is browser-
     // specific: Chrome expands it generously (≈ 1250-2500px depending on
@@ -2373,7 +2352,7 @@ const photos = piwigoPhotos;
     // heavy effects don't pop in a frame after layout. Recomputed on each
     // layout pass alongside recomputeShineCache.
     function setupVisibilityObserver() {
-      // No-op stub kept so existing callers (layout(), loadPiwigoExtras())
+      // No-op stub kept so existing callers (layout(), loadExtras())
       // don't need rewiring. The real visibility update happens inline in
       // tick(); the cache they refresh via recomputeShineCache() is the
       // input to that update, so a fresh layout takes effect on the next
@@ -2701,9 +2680,9 @@ const photos = piwigoPhotos;
     viewport.dataset.state = 'ready';
     layout();
 
-    // As images actually arrive, re-measure naturalWidth/Height. The Piwigo
-    // API embeds exact derivative dimensions in the build-time bake, so the
-    // measured ratios usually match the seeded ones to four decimal places
+    // As images actually arrive, re-measure naturalWidth/Height. The pool
+    // file carries each photo's dimensions into the build-time bake, so the
+    // measured ratios usually match the seeded ones to two decimal places
     // — measureAll is a no-op in the common case.
     //
     // Critically, we DON'T blindly call layout() afterwards. Re-running
@@ -2719,8 +2698,8 @@ const photos = piwigoPhotos;
     // engaging with the carousel.
     //
     // Run layout only if a ratio shifted by >2 % (the threshold below
-    // which row-packing decisions wouldn't change anyway). For Piwigo
-    // sources this branch is never taken.
+    // which row-packing decisions wouldn't change anyway). For pool
+    // photos this branch is never taken.
     Promise.all(imgs.map(imageReady)).then(() => {
       const before = ratios.slice();
       measureAll();
@@ -2745,19 +2724,17 @@ const photos = piwigoPhotos;
       new ResizeObserver(scheduleLayout).observe(viewport);
     }
 
-    // ── Piwigo: pull random public photos at runtime ──
-    // On each visit, ask the Piwigo API for a batch of random images across
-    // all (public) albums and append them to the collage. If the request
-    // fails (CORS, offline, server down, API method disabled), the hardcoded
-    // set still renders and nothing else happens.
-    // Runtime fetch: 200 random photos. Combined with the 200 baked at
-    // build time and the typical ~30-50 % overlap rate (both are random
-    // samples from the same pool), the carousel ends up with roughly
-    // 250-280 unique tiles after dedup. Save-Data / 2g visitors skip
-    // this entirely via shouldSkipExtras() and stay at the baked 200.
-    const PIWIGO_API = 'https://piwigo.darkishlocket10.me/ws.php'
-      + '?format=json&method=pwg.categories.getImages'
-      + '&recursive=true&per_page=200&order=random';
+    // ── Runtime extras: a different set of photos on every visit ──
+    // The page ships with 200 photos baked in. After load, read the photo
+    // pool (a static file on this site, written at build time from the same
+    // committed list) and append a random batch of photos that are not
+    // already on the page. Nothing is asked of the gallery server for this:
+    // the browser only fetches the images themselves, which the CDN caches.
+    // If the request fails (offline, blocked), the baked set still renders
+    // and nothing else happens. Save-Data / 2g visitors skip this entirely
+    // via shouldSkipExtras() and stay at the baked 200.
+    const POOL_URL = '/gallery-pool.json';
+    const EXTRAS = 200;
 
     // 1x1 transparent SVG — the placeholder for data-src tiles. Reserves
     // layout (width/height still applied) and shows nothing visible; no
@@ -2786,6 +2763,8 @@ const photos = piwigoPhotos;
       // loads photo.src (medium); openAt reads data-full and only then
       // pays the bandwidth for the larger version.
       btn.setAttribute('data-full', photo.fullSrc || photo.src);
+      if (photo.fullFallback) btn.setAttribute('data-full-fallback', photo.fullFallback);
+      if (photo.id) btn.setAttribute('data-id', photo.id);
       btn.setAttribute('role', 'listitem');
       btn.setAttribute('aria-label', 'Open ' + (photo.alt || 'photo'));
       applyVariants(btn, index);
@@ -2797,6 +2776,7 @@ const photos = piwigoPhotos;
       // IO sees them consistently.
       img.src = BLANK_SRC;
       img.dataset.src = photo.src;
+      if (photo.fallback) img.dataset.fallback = photo.fallback;
       img.alt = photo.alt || 'Photograph';
       img.loading = 'lazy';
       img.decoding = 'async';
@@ -2817,31 +2797,39 @@ const photos = piwigoPhotos;
       return { tile: btn, img: img };
     }
 
-    // Piwigo's API returns a `derivatives` map with pre-sized image URLs and
-    // dimensions. We pick TWO different sizes per photo:
-    //   tileSrc — `xsmall` (~432 px) for the collage tile. Smallest tier
-    //             that still reads crisply at retina-mobile carousel sizes.
-    //             Falls back through alt names (`xs`, `2small`, `xxs`) since
-    //             Piwigo derivative-key naming varies.
-    //   fullSrc — `medium` (~792 px) for the lightbox. Two tiers sharper
-    //             than the tile so the click swap is a clear quality jump.
-    // Mirrors the build-time pickPiwigoSources(); kept in sync there.
-    function extractPiwigoPhoto(raw) {
-      const d = raw.derivatives || {};
-      const tilePick = d.xsmall || d.xs || d['2small'] || d.xxs
-                     || d.small  || d.medium || d.large || d.xlarge || d.xxlarge;
-      const fullPick = d.medium || d.large  || d.xlarge || d.xxlarge;
-      const tileSrc  = (tilePick && tilePick.url) || raw.element_url;
-      const fullSrc  = (fullPick && fullPick.url) || raw.element_url || tileSrc;
-      if (!tileSrc) return null;
-      const w = (tilePick && tilePick.width)  || raw.width;
-      const h = (tilePick && tilePick.height) || raw.height;
+    // A pool row is [id, title, tileWidth, tileHeight, smallAvif, mediumAvif],
+    // the last two being the hashes Yhotos addresses each rendition by:
+    //   src     — `small.avif` (640 px on the long edge) for the collage tile.
+    //   fullSrc — `medium.avif` (1280 px) for the lightbox, so the click swap
+    //             is a clear quality jump.
+    // The pool lists AVIF only (see loadExtras for why that is safe).
+    // Mirrors toPhoto() in src/lib/gallery-pool.ts; kept in sync there.
+    const PHOTO_ID = /^[a-z2-7]{12}$/;
+    const HASH = /^[0-9a-f]{64}$/;
+    function poolPhoto(origin, row) {
+      if (!Array.isArray(row) || row.length < 6) return null;
+      const id = row[0], w = Number(row[2]), h = Number(row[3]);
+      if (!PHOTO_ID.test(id) || !HASH.test(row[4]) || !HASH.test(row[5])) return null;
+      if (!(w > 0) || !(h > 0)) return null;
       return {
-        src: tileSrc,
-        fullSrc,
-        alt: raw.name || raw.file || 'Photograph',
-        ratio: (w && h) ? w / h : null,
+        id: id,
+        src: origin + '/i/' + row[4] + '/small.avif',
+        fullSrc: origin + '/i/' + row[5] + '/medium.avif',
+        alt: (typeof row[1] === 'string' && row[1]) || 'Photograph',
+        width: w,
+        height: h,
+        ratio: w / h,
       };
+    }
+
+    // Resolves true once `src` has loaded and decoded, false if it cannot.
+    function canDecode(src) {
+      return new Promise((resolve) => {
+        const probe = new Image();
+        probe.onload = () => resolve(probe.naturalWidth > 0);
+        probe.onerror = () => resolve(false);
+        probe.src = src;
+      });
     }
 
     // ── Bandwidth-conscious skip ────────────────────────────────────
@@ -2864,26 +2852,40 @@ const photos = piwigoPhotos;
       return false;
     }
 
-    async function loadPiwigoExtras() {
+    async function loadExtras() {
       if (shouldSkipExtras()) return;
       let data;
       try {
-        const res = await fetch(PIWIGO_API, { credentials: 'omit' });
+        const res = await fetch(POOL_URL, { credentials: 'omit' });
         if (!res.ok) return;
         data = await res.json();
       } catch (_) {
-        return;                                             // CORS / offline / blocked
+        return;                                             // offline / blocked
       }
-      if (!data || data.stat !== 'ok') return;
-      const apiImages = (data.result && data.result.images) || [];
-      if (!apiImages.length) return;
+      const origin = (data && typeof data.origin === 'string'
+        && /^https:\/\/[a-z0-9.-]+$/.test(data.origin)) ? data.origin : null;
+      const rows = (data && Array.isArray(data.photos)) ? data.photos : [];
+      if (!origin || !rows.length) return;
 
-      // Dedupe against the already-baked build-time set.
-      const existingSrcs = new Set(imgs.map((i) => i && i.src).filter(Boolean));
-      const photos = apiImages
-        .map(extractPiwigoPhoto)
-        .filter((p) => p && !existingSrcs.has(p.src));
+      // Leave out what is already on the page (by photo id), then take a
+      // random batch of the rest.
+      const have = new Set(tiles.map((t) => t.getAttribute('data-id')).filter(Boolean));
+      const fresh = [];
+      rows.forEach((row) => {
+        const p = poolPhoto(origin, row);
+        if (p && !have.has(p.id)) { have.add(p.id); fresh.push(p); }
+      });
+      for (let i = fresh.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const swap = fresh[i]; fresh[i] = fresh[j]; fresh[j] = swap;
+      }
+      const photos = fresh.slice(0, EXTRAS);
       if (!photos.length) return;
+      // The pool lists AVIF only, so try one image before adding any. A
+      // browser that cannot decode AVIF, or cannot reach the gallery right
+      // now, keeps the baked photos (which carry JPEG fallbacks) and gets
+      // no row of broken tiles appended.
+      if (!(await canDecode(photos[0].src))) return;
       if (viewport.dataset.state !== 'ready') return;
       if (!rowEls.length) return;
 
@@ -2983,7 +2985,7 @@ const photos = piwigoPhotos;
       setupVisibilityObserver();
     }
 
-    loadPiwigoExtras();                                     // fires in parallel, doesn't block
+    loadExtras();                                           // fires in parallel, doesn't block
 
     // ── Lightbox ──
     const box = document.querySelector('[data-lightbox]');
@@ -3003,8 +3005,12 @@ const photos = piwigoPhotos;
       const tile  = tiles[current];
       const srcImg = imgs[current];
       const fullSrc = (tile && tile.getAttribute('data-full')) || null;
+      const fullFallback = (tile && tile.getAttribute('data-full-fallback')) || null;
       const tileSrc = (srcImg.dataset && srcImg.dataset.src) || srcImg.src;
-      const nextSrc = fullSrc || tileSrc;
+      // A tile that had to fall back to JPEG means this browser cannot
+      // decode AVIF, so go straight to the JPEG of the larger size.
+      const fellBack = srcImg.hasAttribute('data-fell-back');
+      const nextSrc = (fellBack && fullFallback) || fullSrc || tileSrc;
 
       // Flicker guard. The lightbox <img> is reused across opens. If we
       // simply assign boxImg.src = nextSrc, the browser keeps the PREVIOUS
@@ -3030,6 +3036,10 @@ const photos = piwigoPhotos;
       // probably 1 once revealed), bypassing our hide entirely.
       void boxImg.offsetWidth;
       boxImg.style.transition = '';
+      // If the AVIF fails here after all, show the JPEG instead of nothing.
+      boxImg.onerror = (fullFallback && nextSrc !== fullFallback)
+        ? () => { boxImg.onerror = null; boxImg.src = fullFallback; }
+        : null;
       boxImg.src = nextSrc;
       boxImg.alt = srcImg.alt;
       boxImg.width = srcImg.width || 792;

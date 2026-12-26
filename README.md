@@ -15,7 +15,7 @@ A fast, accessible, and fully‑responsive portfolio, showcasing projects, exper
 | **Tailwind CSS design system** | Utility‑first classes + custom theme for rapid iteration. |
 | **Automatic dark / light mode** | Follows user preference with a toggle in the nav. |
 | **Projects & Resume sections** | MD/MDX‑driven content for easy updates. |
-| **Photography carousel** | Swiper‑powered slider fed by my self‑hosted Piwigo gallery. |
+| **Photography carousel** | Swiper‑powered slider fed by my self‑hosted Yhotos gallery (`npm run gallery:refresh` rebuilds its photo pool). |
 | **SEO‑ready** | Clean metadata and Open Graph tags for rich link previews. |
 | **CI + CD** | GitHub Actions deploy to **GitHub Pages / Cloudflare Pages** (configured in `.github/workflows`). |
 

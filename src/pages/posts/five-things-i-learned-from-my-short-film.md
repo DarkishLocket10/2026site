@@ -5,7 +5,7 @@ pubDate: 2025-07-31
 description: 'cinema?'
 author: 'Yash Patel'
 image:
-    url: 'https://piwigo.darkishlocket10.me/_data/i/upload/2025/04/22/20250422235333-d1a8996d-xl.jpg'
+    url: 'https://yhotos.yashnilay.ca/i/c00b777ab9e4f8ced497bd0ef0384b6b09efb0e5cb1acc41557fb177d23c6cc6/medium.jpeg'
     alt: 'My incredibly talented team'
 tags: ["Blog", "Photography"]
 showHero: false
@@ -25,7 +25,7 @@ I got into three film classes: two of them being introduction to film theory and
 
 <figure>
   <a>
-    <img src="https://piwigo.darkishlocket10.me/_data/i/upload/2025/04/22/20250422235343-8170c09e-xl.jpg" alt="The Anomaly team" />
+    <img src="https://yhotos.yashnilay.ca/i/bcb379e97c2c26afb7b72535ff7f9c8e28dfbd033ab7a3902a1748c12806b569/medium.jpeg" alt="The Anomaly team" />
   </a>
   <figcaption>The Anomaly team</figcaption>
 </figure>
@@ -49,7 +49,7 @@ One of my best friends has this nice philosophy that he applies to life when he'
 
 <figure>
   <a>
-    <img src="https://piwigo.darkishlocket10.me/_data/i/upload/2025/04/22/20250422234947-9a22c7b3-xl.jpg" alt="Cameron setting up a shot" />
+    <img src="https://yhotos.yashnilay.ca/i/6aef0f32202205ef71efcce44672e08ad8f8bac4d22aa33fd480b92a52a3e5d4/medium.jpeg" alt="Cameron setting up a shot" />
   </a>
   <figcaption>Cameron setting up a shot</figcaption>
 </figure>
@@ -69,7 +69,7 @@ Here's where I can thank my teammates for their endless patience. From day one, 
 
 <figure>
   <a>
-    <img src="https://piwigo.darkishlocket10.me/_data/i/upload/2025/04/22/20250422235043-27681ff5-xl.jpg" alt="The Anomaly team chatting" />
+    <img src="https://yhotos.yashnilay.ca/i/72a14e042367a51f2adc2139a1d1bfbe40227213a55d4fcead7793fdddc5cb35/medium.jpeg" alt="The Anomaly team chatting" />
   </a>
   <figcaption>The Anomaly team chatting between scenes</figcaption>
 </figure>
@@ -103,7 +103,7 @@ After the film was finished, I went to the mini film festival run by our school 
 
 <figure>
   <a>
-    <img src="https://piwigo.darkishlocket10.me/_data/i/upload/2025/04/22/20250422235317-5af1fd0c-xl.jpg" alt="The Anomaly team" />
+    <img src="https://yhotos.yashnilay.ca/i/86b329394af9b665127138d3ebe2df843d6c115d7a8df1e4f080d093a70babde/medium.jpeg" alt="The Anomaly team" />
   </a>
   <figcaption>The Anomaly team: (Left to Right) Randi, Teiah, Greg, Cameron</figcaption>
 </figure>
